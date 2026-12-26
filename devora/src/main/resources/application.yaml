@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: devora
+  datasource:
+    url: jdbc:postgresql://localhost:5432/devora
+    username: postgres
+    password: ${DB_PASSWORD}
