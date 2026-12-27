@@ -25,4 +25,10 @@ public class AuthService {
         }
         return users.save(new User(request.name(), email, encoder.encode(request.password())));
     }
+    public User authenticate(LoginRequest request) {
+        return users.findByEmailIgnoreCase(request.email())
+                .filter(u -> encoder.matches(request.password(), u.getPasswordHash()))
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED, "Invalid email or password"));
+    }
 }
