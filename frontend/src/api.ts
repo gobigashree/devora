@@ -1,7 +1,7 @@
-export async function api<T>(path: string, body?: object): Promise<T> {
+export async function api<T>(path: string, body?: object, method = body ? 'POST' : 'GET'): Promise<T> {
   const token = sessionStorage.getItem('token')
   const res = await fetch(`/api/v1${path}`, {
-    method: body ? 'POST' : 'GET',
+    method,
     headers: {
       'Content-Type': 'application/json',
       ...(token && !path.startsWith('/auth') ? { Authorization: `Bearer ${token}` } : {}),

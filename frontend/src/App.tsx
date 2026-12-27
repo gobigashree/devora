@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { BrowserRouter, Routes, Route, Link, Navigate, useNavigate } from 'react-router-dom'
 import { api } from './api'
+import Profile from './Profile'
 
 const messages: Record<string, string> = {
   '400': 'Check your details. Passwords need at least 8 characters.',
@@ -76,6 +77,7 @@ function Home() {
     <>
       <h1>Welcome to Devora</h1>
       <p>{email}</p>
+      <p><Link to="/profile">Edit profile</Link></p>
       <button onClick={logout}>Log out</button>
     </>
   )
@@ -89,6 +91,7 @@ export default function App() {
         <Route path="/login" element={<AuthForm key="login" />} />
         <Route path="/signup" element={<AuthForm key="signup" signup />} />
         <Route path="*" element={<Navigate to="/" />} />
+        <Route path="/profile" element={<Profile />} />
       </Routes>
     </BrowserRouter>
   )

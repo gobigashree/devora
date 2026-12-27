@@ -50,3 +50,14 @@ button {
 button:hover { background: var(--honey-dark); }
 a { color: var(--honey); }
 [role='alert'] { color: #ff8a75; }
+
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
