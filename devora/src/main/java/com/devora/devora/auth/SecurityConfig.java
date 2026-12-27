@@ -14,13 +14,29 @@ public class SecurityConfig {
         return http
                 .csrf(csrf -> csrf.disable()) // revisit when we add cookies
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v1/auth/register", "/error").permitAll()
+                        .requestMatchers("/api/v1/auth/register", "/api/v1/auth/login", "/error").permitAll()
                         .anyRequest().authenticated())
+                .oauth2ResourceServer(o -> o.jwt(org.springframework.security.config.Customizer.withDefaults()))
                 .build();
     }
 
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+    @Bean
+    javax.crypto.SecretKey jwtKey(@org.springframework.beans.factory.annotation.Value("${app.jwt.secret}") String secret) {
+        return new javax.crypto.spec.SecretKeySpec(
+                secret.getBytes(java.nio.charset.StandardCharsets.UTF_8), "HmacSHA256");
+    }
+
+    @Bean
+    org.springframework.security.oauth2.jwt.JwtEncoder jwtEncoder(javax.crypto.SecretKey key) {
+        return org.springframework.security.oauth2.jwt.NimbusJwtEncoder.withSecretKey(key).build();
+    }
+
+    @Bean
+    org.springframework.security.oauth2.jwt.JwtDecoder jwtDecoder(javax.crypto.SecretKey key) {
+        return org.springframework.security.oauth2.jwt.NimbusJwtDecoder.withSecretKey(key).build();
     }
 }

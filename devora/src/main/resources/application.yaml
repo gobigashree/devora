@@ -5,3 +5,6 @@ spring:
     url: jdbc:postgresql://localhost:5432/devora
     username: postgres
     password: ${DB_PASSWORD}
+app:
+  jwt:
+    secret: ${JWT_SECRET}
